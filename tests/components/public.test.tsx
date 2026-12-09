@@ -111,6 +111,26 @@ describe('WhatsAppButton component', () => {
       lang: 'ar',
     });
   });
+
+  it('opens the booking modal with QuickStayBar when rendered inside BookingModalProvider', async () => {
+    const { QueryClient, QueryClientProvider } = await import('@tanstack/react-query');
+    const { BookingModalProvider } = await import('@/src/features/booking/BookingModalContext');
+    const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+
+    renderWithLangRoute(
+      <QueryClientProvider client={qc}>
+        <BookingModalProvider>
+          <WhatsAppButton label="احجز الآن" roomId="r1" roomName="الجناح الملكي" />
+        </BookingModalProvider>
+      </QueryClientProvider>,
+      '/ar',
+    );
+
+    expect(screen.queryByTestId('booking-modal')).not.toBeInTheDocument();
+    fireEvent.click(screen.getByTestId('whatsapp-book-btn'));
+    expect(await screen.findByTestId('booking-modal')).toBeInTheDocument();
+    expect(screen.getByTestId('quick-stay-bar')).toBeInTheDocument();
+  });
 });
 
 describe('QueryState component', () => {

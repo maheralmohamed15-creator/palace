@@ -49,6 +49,8 @@
     ]
   },
   "quickStay": {
+    "modalTitle": "Reserve Your Stay",
+    "modalSubtitle": "Select your dates and guests for instant confirmation via WhatsApp",
     "checkIn": "Check-in Date",
     "checkOut": "Check-out Date",
     "guests": "Guests",

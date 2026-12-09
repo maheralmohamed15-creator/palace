@@ -5,6 +5,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { Menu, X, WifiOff, ArrowUpLeft } from 'lucide-react';
 import { useHotelSettings } from '@/src/app/providers/SettingsProvider';
 import { WhatsAppButton } from '@/src/features/booking/components/WhatsAppButton';
+import { BookingModalProvider } from '@/src/features/booking/BookingModalContext';
 import { HotelImage } from '@/src/shared/components/HotelImage';
 import {
   PageTransition,
@@ -85,7 +86,8 @@ export function SiteLayout() {
   const address = localize(settings?.address);
 
   return (
-    <div className="theme-site min-h-screen flex flex-col bg-[#0B0B0B] text-[#F5F1E6]">
+    <BookingModalProvider>
+      <div className="theme-site min-h-screen flex flex-col bg-[#0B0B0B] text-[#F5F1E6]">
       {!isOnline ? (
         <div
           role="status"
@@ -394,7 +396,8 @@ export function SiteLayout() {
         </div>
       </footer>
 
-      <WhatsAppButton label={t('site:floatingWhatsApp')} variant="floating" />
-    </div>
+        <WhatsAppButton label={t('site:floatingWhatsApp')} variant="floating" />
+      </div>
+    </BookingModalProvider>
   );
 }

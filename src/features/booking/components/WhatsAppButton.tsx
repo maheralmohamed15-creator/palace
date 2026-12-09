@@ -1,6 +1,8 @@
+import type { MouseEvent } from 'react';
 import { MessageCircle } from 'lucide-react';
 import { useHotelSettings } from '@/src/app/providers/SettingsProvider';
 import { recordBookingClick } from '@/src/features/booking/booking.public.repository';
+import { useBookingModal } from '@/src/features/booking/BookingModalContext';
 import { useLang } from '@/src/shared/hooks/useLang';
 import { buildWhatsAppUrl } from '@/src/shared/lib/whatsapp';
 import { cn } from '@/src/shared/lib/cn';
@@ -22,6 +24,7 @@ export function WhatsAppButton({
 }: WhatsAppButtonProps) {
   const { settings } = useHotelSettings();
   const lang = useLang();
+  const bookingModal = useBookingModal();
 
   const url = buildWhatsAppUrl({
     number: settings?.whatsapp,
@@ -31,7 +34,16 @@ export function WhatsAppButton({
 
   if (!url) return null;
 
-  const handleClick = () => {
+  const handleFloatingClick = () => {
+    recordBookingClick({ roomId, roomName, lang });
+  };
+
+  const handleBookClick = (e: MouseEvent<HTMLAnchorElement>) => {
+    if (bookingModal) {
+      e.preventDefault();
+      bookingModal.openBookingModal({ roomId, roomName });
+      return;
+    }
     recordBookingClick({ roomId, roomName, lang });
   };
 
@@ -41,7 +53,7 @@ export function WhatsAppButton({
         href={url}
         target="_blank"
         rel="noopener noreferrer"
-        onClick={handleClick}
+        onClick={handleFloatingClick}
         aria-label={label}
         data-testid="whatsapp-floating-btn"
         className={cn(
@@ -59,7 +71,7 @@ export function WhatsAppButton({
       href={url}
       target="_blank"
       rel="noopener noreferrer"
-      onClick={handleClick}
+      onClick={handleBookClick}
       data-testid="whatsapp-book-btn"
       className={cn(
         'group inline-flex items-center justify-center gap-2.5 px-6 py-3 text-sm font-semibold tracking-wide transition-all duration-200 active:scale-[0.99] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C9A24B]',

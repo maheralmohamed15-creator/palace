@@ -22,7 +22,6 @@ import { listPublicServices } from '@/src/features/services/services.public.repo
 import { listApprovedPublicReviews } from '@/src/features/reviews/reviews.public.repository';
 import { RoomCard } from '@/src/features/rooms/components/RoomCard';
 import { SignatureSuiteShowcase } from '@/src/features/rooms/components/SignatureSuiteShowcase';
-import { QuickStayBar } from '@/src/features/booking/components/QuickStayBar';
 import { WhatsAppButton } from '@/src/features/booking/components/WhatsAppButton';
 import { HotelImage } from '@/src/shared/components/HotelImage';
 import { MapEmbed } from '@/src/shared/components/MapEmbed';
@@ -208,7 +207,7 @@ export default function HomePage() {
         {/* Hero Center-Lower Editorial Typography & CTAs */}
         <motion.div
           style={prefersReduced ? undefined : { opacity: heroContentOpacity }}
-          className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16"
+          className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-16 sm:pb-20"
         >
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
             <div className="lg:col-span-9 space-y-6">
@@ -288,16 +287,6 @@ export default function HomePage() {
               </a>
             </motion.div>
           </div>
-        </motion.div>
-
-        {/* Anchored 5-Star Quick Stay Concierge Bar */}
-        <motion.div
-          initial={prefersReduced ? false : { opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.85, delay: 0.38, ease: EDITORIAL_EASE }}
-          className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-8 sm:pb-10"
-        >
-          <QuickStayBar rooms={featuredRoomsQuery.data} />
         </motion.div>
       </section>
 
