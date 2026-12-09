@@ -34,7 +34,30 @@
     "locationTitle": "Location & Contact",
     "locationSubtitle": "Our reception team is here to assist you around the clock",
     "openInMaps": "Open in Google Maps",
-    "contactUs": "Contact Us"
+    "contactUs": "Contact Us",
+    "signatureCollection": "Curated Signature Collection",
+    "nextSuite": "Next Suite",
+    "prevSuite": "Previous Suite",
+    "exploreSuite": "Explore Suite",
+    "marquee": [
+      "Five-Star Royal Hospitality",
+      "Private Suites & Residences",
+      "24/7 Personal Concierge",
+      "Timeless Architectural Craft",
+      "Direct Instant Reservations",
+      "Serene Luxury Stays"
+    ]
+  },
+  "quickStay": {
+    "checkIn": "Check-in Date",
+    "checkOut": "Check-out Date",
+    "guests": "Guests",
+    "suite": "Preferred Suite",
+    "anySuite": "All Rooms & Suites",
+    "guestLabel": "{{count}} Guests",
+    "guestSingle": "1 Guest",
+    "checkAvailability": "Inquire on WhatsApp",
+    "browseRooms": "Explore Available Rooms"
   },
   "rooms": {
     "title": "Rooms & Suites",

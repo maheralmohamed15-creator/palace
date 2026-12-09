@@ -6,7 +6,11 @@ import { ContactForm } from '@/src/features/messages/components/ContactForm';
 import { WhatsAppButton } from '@/src/features/booking/components/WhatsAppButton';
 import { MapEmbed } from '@/src/shared/components/MapEmbed';
 import { SeoHead } from '@/src/shared/components/SeoHead';
-import { EditorialReveal, PageHeroBanner } from '@/src/shared/components/EditorialMotion';
+import {
+  CornerBrackets,
+  EditorialReveal,
+  PageHeroBanner,
+} from '@/src/shared/components/EditorialMotion';
 import { useLang } from '@/src/shared/hooks/useLang';
 import { useLocalized } from '@/src/shared/hooks/useLocalized';
 import { buildHotelJsonLd } from '@/src/shared/lib/jsonld';
@@ -76,7 +80,8 @@ export default function ContactPage() {
         </EditorialReveal>
 
         <EditorialReveal delay={0.1} className="lg:col-span-5 lg:sticky lg:top-28">
-          <aside className="bg-[#151515] border border-white/10 p-7 sm:p-9 space-y-6">
+          <aside className="relative bg-[#151515] border border-white/10 p-7 sm:p-9 space-y-6">
+            <CornerBrackets />
             <div className="space-y-2">
               <div className="w-8 h-px bg-[#C9A24B]" aria-hidden="true" />
               <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#F5F1E6]">

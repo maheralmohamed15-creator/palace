@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
+import { motion } from 'motion/react';
 import { Expand } from 'lucide-react';
 import { useHotelSettings } from '@/src/app/providers/SettingsProvider';
 import { listPublicGallery } from '@/src/features/gallery/gallery.public.repository';
@@ -9,7 +10,9 @@ import { Lightbox } from '@/src/shared/components/Lightbox';
 import { QueryState } from '@/src/shared/components/QueryState';
 import { SeoHead } from '@/src/shared/components/SeoHead';
 import {
-  EditorialReveal,
+  CornerBrackets,
+  CurtainImageReveal,
+  EDITORIAL_EASE,
   PageHeroBanner,
   formatEditorialIndex,
 } from '@/src/shared/components/EditorialMotion';
@@ -86,40 +89,34 @@ export default function GalleryPage() {
 
       {categories.length > 0 ? (
         <div
-          className="flex flex-wrap items-center gap-x-6 gap-y-2 mb-12 border-b border-white/10"
+          className="flex flex-wrap items-center gap-x-7 gap-y-2 mb-12 border-b border-white/10"
           role="tablist"
         >
-          <button
-            type="button"
-            role="tab"
-            aria-selected={selectedCategory === 'all'}
-            onClick={() => setSelectedCategory('all')}
-            className={cn(
-              'pb-3.5 text-sm font-medium border-b-2 -mb-px transition-colors cursor-pointer whitespace-nowrap',
-              selectedCategory === 'all'
-                ? 'border-[#C9A24B] text-[#F5F1E6]'
-                : 'border-transparent text-[#A8A39A] hover:text-[#F5F1E6]',
-            )}
-          >
-            {t('site:gallery.allCategories')}
-          </button>
-          {categories.map((cat) => (
-            <button
-              key={cat}
-              type="button"
-              role="tab"
-              aria-selected={selectedCategory === cat}
-              onClick={() => setSelectedCategory(cat)}
-              className={cn(
-                'pb-3.5 text-sm font-medium border-b-2 -mb-px transition-colors cursor-pointer whitespace-nowrap',
-                selectedCategory === cat
-                  ? 'border-[#C9A24B] text-[#F5F1E6]'
-                  : 'border-transparent text-[#A8A39A] hover:text-[#F5F1E6]',
-              )}
-            >
-              {cat}
-            </button>
-          ))}
+          {['all', ...categories].map((cat) => {
+            const isActive = selectedCategory === cat;
+            return (
+              <button
+                key={cat}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                onClick={() => setSelectedCategory(cat)}
+                className={cn(
+                  'relative pb-3.5 text-sm font-medium transition-colors cursor-pointer whitespace-nowrap',
+                  isActive ? 'text-[#F5F1E6]' : 'text-[#A8A39A] hover:text-[#F5F1E6]',
+                )}
+              >
+                <span>{cat === 'all' ? t('site:gallery.allCategories') : cat}</span>
+                {isActive ? (
+                  <motion.span
+                    layoutId="gallery-cat-bar"
+                    transition={{ duration: 0.35, ease: EDITORIAL_EASE }}
+                    className="absolute inset-x-0 -bottom-px h-[2px] bg-[#C9A24B]"
+                  />
+                ) : null}
+              </button>
+            );
+          })}
         </div>
       ) : null}
 
@@ -141,9 +138,9 @@ export default function GalleryPage() {
               const isWide = filteredItems.length >= 3 && (idx % 5 === 0 || idx % 5 === 3);
 
               return (
-                <EditorialReveal
+                <CurtainImageReveal
                   key={item.id}
-                  delay={Math.min((idx % 4) * 0.06, 0.2)}
+                  delay={Math.min((idx % 4) * 0.07, 0.22)}
                   className={cn(isWide ? 'sm:col-span-2 lg:col-span-7' : 'lg:col-span-5')}
                 >
                   <button
@@ -151,6 +148,7 @@ export default function GalleryPage() {
                     onClick={() => setLightboxIdx(idx)}
                     className="group relative block w-full h-full text-start bg-[#151515] border border-white/10 hover:border-[#C9A24B]/45 transition-colors overflow-hidden cursor-pointer focus-visible:outline-2 focus-visible:outline-[#C9A24B]"
                   >
+                    <CornerBrackets />
                     <div
                       className={cn(
                         'overflow-hidden bg-[#1D1B18]',
@@ -166,7 +164,7 @@ export default function GalleryPage() {
                             ? '(max-width: 1024px) 100vw, 58vw'
                             : '(max-width: 1024px) 100vw, 42vw'
                         }
-                        className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                        className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-106"
                       />
                     </div>
 
@@ -198,7 +196,7 @@ export default function GalleryPage() {
                       </span>
                     </div>
                   </button>
-                </EditorialReveal>
+                </CurtainImageReveal>
               );
             })}
           </div>

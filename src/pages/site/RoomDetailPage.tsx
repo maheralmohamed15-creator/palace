@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
-import { motion, useReducedMotion } from 'motion/react';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { ArrowRight, Check, Maximize2, Users, BedDouble, Expand, Clock } from 'lucide-react';
 import { useHotelSettings } from '@/src/app/providers/SettingsProvider';
 import { getPublicRoomBySlug } from '@/src/features/rooms/rooms.public.repository';
@@ -12,11 +12,18 @@ import { HotelImage } from '@/src/shared/components/HotelImage';
 import { Lightbox } from '@/src/shared/components/Lightbox';
 import { QueryState } from '@/src/shared/components/QueryState';
 import { SeoHead } from '@/src/shared/components/SeoHead';
-import { EditorialReveal, HairlineRule } from '@/src/shared/components/EditorialMotion';
+import {
+  CornerBrackets,
+  EDITORIAL_EASE,
+  EditorialReveal,
+  HairlineRule,
+  MaskedHeadlineReveal,
+} from '@/src/shared/components/EditorialMotion';
 import { useLang } from '@/src/shared/hooks/useLang';
 import { useLocalized } from '@/src/shared/hooks/useLocalized';
 import { formatNumberLatin, formatUsdPrice } from '@/src/shared/lib/format';
 import { cn } from '@/src/shared/lib/cn';
+import suiteFallbackImg from '@/src/assets/images/palace_suite_fallback_1796855802867.jpg';
 import NotFoundPage from './NotFoundPage';
 
 export default function RoomDetailPage() {
@@ -102,17 +109,14 @@ export default function RoomDetailPage() {
               />
 
               {/* Editorial Room Title Header */}
-              <motion.header
-                initial={prefersReduced ? false : { opacity: 0, y: 14 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-                className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end"
-              >
+              <header className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
                 <div className="lg:col-span-8 space-y-4">
-                  <div className="w-12 h-px bg-[#C9A24B]" aria-hidden="true" />
-                  <h1 className="font-display text-4xl sm:text-5xl lg:text-[3.5rem] font-bold text-[#F5F1E6] leading-[1.12] text-balance">
-                    {roomName}
-                  </h1>
+                  <div className="w-14 h-px bg-[#C9A24B]" aria-hidden="true" />
+                  <MaskedHeadlineReveal immediate>
+                    <h1 className="font-display text-4xl sm:text-5xl lg:text-[3.75rem] font-bold text-[#F5F1E6] leading-[1.12] text-balance">
+                      {roomName}
+                    </h1>
+                  </MaskedHeadlineReveal>
                 </div>
                 <div className="lg:col-span-4 lg:text-end">
                   {room.hidePrice ? (
@@ -128,25 +132,37 @@ export default function RoomDetailPage() {
                     </p>
                   )}
                 </div>
-              </motion.header>
+              </header>
 
-              {/* Interactive Cinematic Gallery Stage */}
-              {activeImage ? (
-                <EditorialReveal className="space-y-4">
-                  <div className="relative group border border-white/10 bg-[#151515] p-2 sm:p-3">
+              {/* Interactive Cinematic Gallery Stage with Crossfade */}
+              <EditorialReveal className="space-y-4">
+                <div className="relative group border border-white/10 bg-[#151515] p-2 sm:p-3">
+                  <CornerBrackets />
+                  {activeImage ? (
                     <button
                       type="button"
                       onClick={() => setLightboxIdx(stageIdx)}
                       className="block relative w-full aspect-[16/10] sm:aspect-[16/9] max-h-[580px] overflow-hidden bg-[#1D1B18] cursor-pointer text-start"
                     >
-                      <HotelImage
-                        image={activeImage}
-                        alt={roomName}
-                        defaultWidth={1600}
-                        sizes="100vw"
-                        priority
-                        className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-102"
-                      />
+                      <AnimatePresence mode="wait">
+                        <motion.div
+                          key={`${activeImage.publicId}-${stageIdx}`}
+                          initial={prefersReduced ? false : { opacity: 0, scale: 1.03 }}
+                          animate={{ opacity: 1, scale: 1 }}
+                          exit={prefersReduced ? undefined : { opacity: 0 }}
+                          transition={{ duration: 0.45, ease: EDITORIAL_EASE }}
+                          className="w-full h-full"
+                        >
+                          <HotelImage
+                            image={activeImage}
+                            alt={roomName}
+                            defaultWidth={1600}
+                            sizes="100vw"
+                            priority
+                            className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-103"
+                          />
+                        </motion.div>
+                      </AnimatePresence>
                       <span
                         aria-hidden="true"
                         className="absolute bottom-4 end-4 inline-flex items-center gap-2 px-3.5 py-2 text-xs bg-[#0B0B0B]/80 backdrop-blur-sm border border-white/15 text-[#F5F1E6] group-hover:border-[#C9A24B] group-hover:text-[#C9A24B] transition-colors"
@@ -157,36 +173,45 @@ export default function RoomDetailPage() {
                         </span>
                       </span>
                     </button>
-                  </div>
-
-                  {orderedImages.length > 1 ? (
-                    <div className="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-8 gap-2.5 sm:gap-3">
-                      {orderedImages.map((img, idx) => (
-                        <button
-                          key={`${img.publicId}-${idx}`}
-                          type="button"
-                          onClick={() => setStageIdx(idx)}
-                          aria-label={`${roomName} ${idx + 1}`}
-                          className={cn(
-                            'aspect-[4/3] overflow-hidden border transition-all duration-200 cursor-pointer bg-[#151515]',
-                            idx === stageIdx
-                              ? 'border-[#C9A24B] opacity-100'
-                              : 'border-white/10 opacity-60 hover:opacity-100 hover:border-white/30',
-                          )}
-                        >
-                          <HotelImage
-                            image={img}
-                            alt={`${roomName} ${idx + 1}`}
-                            defaultWidth={400}
-                            sizes="15vw"
-                            className="w-full h-full object-cover"
-                          />
-                        </button>
-                      ))}
+                  ) : (
+                    <div className="relative w-full aspect-[16/10] sm:aspect-[16/9] max-h-[540px] overflow-hidden bg-[#1D1B18]">
+                      <img
+                        src={suiteFallbackImg}
+                        alt={roomName}
+                        referrerPolicy="no-referrer"
+                        className="w-full h-full object-cover"
+                      />
                     </div>
-                  ) : null}
-                </EditorialReveal>
-              ) : null}
+                  )}
+                </div>
+
+                {orderedImages.length > 1 ? (
+                  <div className="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-8 gap-2.5 sm:gap-3">
+                    {orderedImages.map((img, idx) => (
+                      <button
+                        key={`${img.publicId}-${idx}`}
+                        type="button"
+                        onClick={() => setStageIdx(idx)}
+                        aria-label={`${roomName} ${idx + 1}`}
+                        className={cn(
+                          'aspect-[4/3] overflow-hidden border transition-all duration-200 cursor-pointer bg-[#151515]',
+                          idx === stageIdx
+                            ? 'border-[#C9A24B] opacity-100'
+                            : 'border-white/10 opacity-55 hover:opacity-100 hover:border-white/30',
+                        )}
+                      >
+                        <HotelImage
+                          image={img}
+                          alt={`${roomName} ${idx + 1}`}
+                          defaultWidth={400}
+                          sizes="15vw"
+                          className="w-full h-full object-cover"
+                        />
+                      </button>
+                    ))}
+                  </div>
+                ) : null}
+              </EditorialReveal>
 
               {/* Details & Sticky Booking Architecture */}
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
@@ -271,7 +296,8 @@ export default function RoomDetailPage() {
 
                 {/* Sticky Architectural Booking Panel */}
                 <aside className="lg:col-span-4 lg:sticky lg:top-28">
-                  <div className="bg-[#151515] border border-white/10 p-7 sm:p-8 space-y-6">
+                  <div className="group relative bg-[#151515] border border-white/10 hover:border-[#C9A24B]/35 transition-colors p-7 sm:p-8 space-y-6">
+                    <CornerBrackets />
                     <div className="space-y-2 pb-5 border-b border-white/10">
                       <p className="text-xs tracking-[0.18em] text-[#A8A39A]">{roomName}</p>
                       {room.hidePrice ? (

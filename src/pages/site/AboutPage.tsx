@@ -10,13 +10,17 @@ import { Lightbox } from '@/src/shared/components/Lightbox';
 import { QueryState } from '@/src/shared/components/QueryState';
 import { SeoHead } from '@/src/shared/components/SeoHead';
 import {
+  CornerBrackets,
+  CurtainImageReveal,
   EditorialReveal,
   HairlineRule,
   PageHeroBanner,
+  ParallaxFrame,
 } from '@/src/shared/components/EditorialMotion';
 import { useLang } from '@/src/shared/hooks/useLang';
 import { useLocalized } from '@/src/shared/hooks/useLocalized';
 import { cn } from '@/src/shared/lib/cn';
+import atriumFallbackImg from '@/src/assets/images/palace_about_atrium_1796855803728.jpg';
 
 export default function AboutPage() {
   const { t } = useTranslation(['common', 'site']);
@@ -93,7 +97,8 @@ export default function AboutPage() {
 
                   {hasFacts ? (
                     <EditorialReveal delay={0.1} className="lg:col-span-4 lg:sticky lg:top-28">
-                      <aside className="bg-[#151515] border border-white/10 p-7 space-y-5">
+                      <aside className="group relative bg-[#151515] border border-white/10 p-7 space-y-5">
+                        <CornerBrackets />
                         <h2 className="font-display text-2xl font-bold text-[#F5F1E6]">
                           {hotelName}
                         </h2>
@@ -141,7 +146,7 @@ export default function AboutPage() {
                   {images.map((image, idx) => {
                     const isLead = images.length >= 3 && idx === 0;
                     return (
-                      <EditorialReveal
+                      <CurtainImageReveal
                         key={`${image.publicId}-${idx}`}
                         delay={Math.min(idx * 0.08, 0.24)}
                         className={cn(isLead ? 'sm:col-span-2 lg:col-span-12' : 'lg:col-span-6')}
@@ -151,9 +156,11 @@ export default function AboutPage() {
                           onClick={() => setLightboxIdx(idx)}
                           className="group relative block w-full p-2.5 border border-white/10 hover:border-[#C9A24B]/45 bg-[#151515] transition-colors cursor-pointer"
                         >
-                          <div
+                          <CornerBrackets />
+                          <ParallaxFrame
+                            offsetPercent={5}
                             className={cn(
-                              'overflow-hidden bg-[#1D1B18]',
+                              'bg-[#1D1B18]',
                               isLead ? 'aspect-[21/9]' : 'aspect-[4/3]',
                             )}
                           >
@@ -162,9 +169,9 @@ export default function AboutPage() {
                               alt={`${pageTitle} ${idx + 1}`}
                               defaultWidth={isLead ? 1600 : 1000}
                               sizes={isLead ? '100vw' : '(max-width: 640px) 100vw, 50vw'}
-                              className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-104"
+                              className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                             />
-                          </div>
+                          </ParallaxFrame>
                           <span
                             aria-hidden="true"
                             className="absolute bottom-5 end-5 p-2 bg-[#0B0B0B]/75 border border-white/15 text-[#F5F1E6] group-hover:border-[#C9A24B] group-hover:text-[#C9A24B] transition-colors"
@@ -172,11 +179,25 @@ export default function AboutPage() {
                             <Expand className="w-3.5 h-3.5" />
                           </span>
                         </button>
-                      </EditorialReveal>
+                      </CurtainImageReveal>
                     );
                   })}
                 </div>
-              ) : null}
+              ) : (
+                <CurtainImageReveal>
+                  <div className="p-3 border border-white/10 bg-[#151515]">
+                    <ParallaxFrame offsetPercent={5} className="aspect-[21/9] bg-[#1D1B18]">
+                      <img
+                        src={atriumFallbackImg}
+                        alt={pageTitle}
+                        loading="lazy"
+                        referrerPolicy="no-referrer"
+                        className="w-full h-full object-cover"
+                      />
+                    </ParallaxFrame>
+                  </div>
+                </CurtainImageReveal>
+              )}
 
               <Lightbox
                 items={images.map((image) => ({ image, caption: pageTitle }))}

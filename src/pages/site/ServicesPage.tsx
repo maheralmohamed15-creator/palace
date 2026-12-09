@@ -6,6 +6,7 @@ import { WhatsAppButton } from '@/src/features/booking/components/WhatsAppButton
 import { QueryState } from '@/src/shared/components/QueryState';
 import { SeoHead } from '@/src/shared/components/SeoHead';
 import {
+  CornerBrackets,
   EditorialReveal,
   PageHeroBanner,
   formatEditorialIndex,
@@ -73,15 +74,19 @@ export default function ServicesPage() {
                 <EditorialReveal
                   key={service.id}
                   delay={Math.min((idx % 3) * 0.08, 0.24)}
-                  className="group p-7 sm:p-9 border-b border-white/10 md:odd:border-e lg:odd:border-e-0 lg:border-e lg:[&:nth-child(3n)]:border-e-0 border-white/10 hover:bg-[#151515]/80 transition-colors duration-300"
+                  className="group relative p-7 sm:p-9 border-b border-white/10 md:odd:border-e lg:odd:border-e-0 lg:border-e lg:[&:nth-child(3n)]:border-e-0 hover:bg-[#151515]/85 transition-colors duration-300"
                 >
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute top-0 inset-x-0 h-[2px] bg-[#C9A24B] scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-right ltr:origin-left"
+                  />
                   <article className="space-y-5">
                     <div className="flex items-center justify-between gap-4">
                       <Icon
                         className="w-7 h-7 text-[#C9A24B] transition-transform duration-300 group-hover:scale-110"
                         strokeWidth={1.45}
                       />
-                      <span className="text-xs tracking-[0.22em] text-[#A8A39A] tabular-nums">
+                      <span className="text-xs tracking-[0.22em] text-[#A8A39A] tabular-nums group-hover:text-[#C9A24B] transition-colors">
                         {formatEditorialIndex(idx)}
                       </span>
                     </div>
@@ -103,8 +108,10 @@ export default function ServicesPage() {
 
       {settings?.whatsapp ? (
         <EditorialReveal>
-          <div className="p-8 sm:p-10 bg-[#151515] border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+          <div className="relative p-8 sm:p-10 bg-[#151515] border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+            <CornerBrackets />
             <div className="space-y-2">
+              <div className="w-8 h-px bg-[#C9A24B]" aria-hidden="true" />
               <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#F5F1E6]">
                 {hotelName}
               </h2>

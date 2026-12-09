@@ -6,7 +6,11 @@ import { Menu, X, WifiOff, ArrowUpLeft } from 'lucide-react';
 import { useHotelSettings } from '@/src/app/providers/SettingsProvider';
 import { WhatsAppButton } from '@/src/features/booking/components/WhatsAppButton';
 import { HotelImage } from '@/src/shared/components/HotelImage';
-import { ScrollProgressBar, formatEditorialIndex } from '@/src/shared/components/EditorialMotion';
+import {
+  PageTransition,
+  ScrollProgressBar,
+  formatEditorialIndex,
+} from '@/src/shared/components/EditorialMotion';
 import { ErrorBoundary } from '@/src/shared/errors/ErrorBoundary';
 import { useLang } from '@/src/shared/hooks/useLang';
 import { useLocalized } from '@/src/shared/hooks/useLocalized';
@@ -143,13 +147,19 @@ export function SiteLayout() {
                 {({ isActive }) => (
                   <>
                     <span>{item.label}</span>
-                    <span
-                      aria-hidden="true"
-                      className={cn(
-                        'absolute inset-x-0 bottom-0 h-px bg-[#C9A24B] transition-transform duration-300 origin-right ltr:origin-left',
-                        isActive ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100',
-                      )}
-                    />
+                    {isActive ? (
+                      <motion.span
+                        layoutId={prefersReduced ? undefined : 'nav-active-bar'}
+                        transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                        aria-hidden="true"
+                        className="absolute inset-x-0 bottom-0 h-px bg-[#C9A24B]"
+                      />
+                    ) : (
+                      <span
+                        aria-hidden="true"
+                        className="absolute inset-x-0 bottom-0 h-px bg-[#C9A24B]/60 scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-right ltr:origin-left"
+                      />
+                    )}
                   </>
                 )}
               </NavLink>
@@ -197,28 +207,38 @@ export function SiteLayout() {
             initial={prefersReduced ? false : { opacity: 0, y: -12 }}
             animate={{ opacity: 1, y: 0 }}
             exit={prefersReduced ? undefined : { opacity: 0, y: -12 }}
-            transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
             className="lg:hidden fixed inset-0 top-16 z-20 bg-[#0B0B0B]/98 backdrop-blur-xl overflow-y-auto px-6 py-8 flex flex-col justify-between"
           >
             <nav aria-label="Mobile" className="divide-y divide-white/10 border-y border-white/10">
               {primaryNav.map((item, idx) => (
-                <NavLink
+                <motion.div
                   key={item.to}
-                  to={item.to}
-                  end={item.end}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className={({ isActive }) =>
-                    cn(
-                      'flex items-baseline justify-between py-4 transition-colors',
-                      isActive ? 'text-[#C9A24B]' : 'text-[#F5F1E6] hover:text-[#C9A24B]',
-                    )
-                  }
+                  initial={prefersReduced ? false : { opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{
+                    duration: 0.35,
+                    delay: prefersReduced ? 0 : idx * 0.04,
+                    ease: [0.16, 1, 0.3, 1],
+                  }}
                 >
-                  <span className="font-display text-2xl font-bold">{item.label}</span>
-                  <span className="text-xs text-[#A8A39A] tabular-nums tracking-widest">
-                    {formatEditorialIndex(idx)}
-                  </span>
-                </NavLink>
+                  <NavLink
+                    to={item.to}
+                    end={item.end}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className={({ isActive }) =>
+                      cn(
+                        'flex items-baseline justify-between py-4 transition-colors',
+                        isActive ? 'text-[#C9A24B]' : 'text-[#F5F1E6] hover:text-[#C9A24B]',
+                      )
+                    }
+                  >
+                    <span className="font-display text-2xl font-bold">{item.label}</span>
+                    <span className="text-xs text-[#A8A39A] tabular-nums tracking-widest">
+                      {formatEditorialIndex(idx)}
+                    </span>
+                  </NavLink>
+                </motion.div>
               ))}
             </nav>
 
@@ -239,7 +259,9 @@ export function SiteLayout() {
 
       <main className="flex-1">
         <ErrorBoundary key={location.pathname} variant="site">
-          <Outlet />
+          <PageTransition routeKey={location.pathname}>
+            <Outlet />
+          </PageTransition>
         </ErrorBoundary>
       </main>
 

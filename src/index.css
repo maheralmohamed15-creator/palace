@@ -95,10 +95,62 @@
   will-change: transform;
 }
 
+@keyframes luxury-marquee-ltr {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes luxury-marquee-rtl {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(50%, 0, 0);
+  }
+}
+
+.animate-luxury-marquee {
+  animation: luxury-marquee-ltr 38s linear infinite;
+  will-change: transform;
+}
+
+html[dir="rtl"] .animate-luxury-marquee {
+  animation-name: luxury-marquee-rtl;
+}
+
+.luxury-marquee-group:hover .animate-luxury-marquee {
+  animation-play-state: paused;
+}
+
+@keyframes float-cue {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(6px);
+  }
+}
+
+.animate-float-cue {
+  animation: float-cue 2.6s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .animate-hero-ken-burns {
+  .animate-hero-ken-burns,
+  .animate-luxury-marquee,
+  .animate-float-cue {
     animation: none;
     transform: none;
   }
 }
+
+/* Native date input calendar icon light tone on obsidian background */
+.theme-site input[type="date"] {
+  color-scheme: dark;
+}
+
 

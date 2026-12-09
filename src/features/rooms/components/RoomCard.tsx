@@ -7,7 +7,8 @@ import { useLang } from '@/src/shared/hooks/useLang';
 import { useLocalized } from '@/src/shared/hooks/useLocalized';
 import { formatNumberLatin, formatUsdPrice } from '@/src/shared/lib/format';
 import { HotelImage } from '@/src/shared/components/HotelImage';
-import { formatEditorialIndex } from '@/src/shared/components/EditorialMotion';
+import { CornerBrackets, formatEditorialIndex } from '@/src/shared/components/EditorialMotion';
+import suiteFallbackImg from '@/src/assets/images/palace_suite_fallback_1796855802867.jpg';
 
 interface RoomCardProps {
   room: Room;
@@ -30,27 +31,42 @@ export const RoomCard = React.memo(function RoomCard({
   const beds = localize(room.beds);
   const indexLabel = typeof index === 'number' ? formatEditorialIndex(index) : null;
 
+  const renderMedia = (sizes: string, defaultWidth: number) =>
+    cover ? (
+      <HotelImage
+        image={cover}
+        alt={name}
+        defaultWidth={defaultWidth}
+        sizes={sizes}
+        fallbackLabel={name}
+        className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-106"
+      />
+    ) : (
+      <img
+        src={suiteFallbackImg}
+        alt={name}
+        loading="lazy"
+        referrerPolicy="no-referrer"
+        className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-106"
+      />
+    );
+
   if (variant === 'featured') {
     return (
       <article
         data-testid={`room-card-${room.slug}`}
-        className="group grid grid-cols-1 lg:grid-cols-12 items-stretch bg-[#151515] border border-white/10 hover:border-[#C9A24B]/45 transition-colors duration-300 overflow-hidden"
+        className="group relative grid grid-cols-1 lg:grid-cols-12 items-stretch bg-[#151515] border border-white/10 hover:border-[#C9A24B]/45 transition-all duration-300 overflow-hidden"
       >
+        <CornerBrackets />
+
         <Link
           to={`/${lang}/rooms/${room.slug}`}
-          className="lg:col-span-7 block relative aspect-[16/10] lg:aspect-auto lg:min-h-[420px] overflow-hidden bg-[#1D1B18]"
+          className="lg:col-span-7 block relative aspect-[16/10] lg:aspect-auto lg:min-h-[430px] overflow-hidden bg-[#1D1B18]"
         >
-          <HotelImage
-            image={cover}
-            alt={name}
-            defaultWidth={1200}
-            sizes="(max-width: 1024px) 100vw, 60vw"
-            fallbackLabel={name}
-            className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-          />
+          {renderMedia('(max-width: 1024px) 100vw, 60vw', 1200)}
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-t from-[#0B0B0B]/55 via-transparent to-transparent opacity-70 group-hover:opacity-45 transition-opacity duration-500"
+            className="absolute inset-0 bg-gradient-to-t from-[#0B0B0B]/60 via-transparent to-transparent opacity-75 group-hover:opacity-45 transition-opacity duration-500"
           />
         </Link>
 
@@ -137,23 +153,18 @@ export const RoomCard = React.memo(function RoomCard({
   return (
     <article
       data-testid={`room-card-${room.slug}`}
-      className="group bg-[#151515] border border-white/10 hover:border-[#C9A24B]/45 transition-colors duration-300 flex flex-col h-full"
+      className="group relative bg-[#151515] border border-white/10 hover:border-[#C9A24B]/45 hover:-translate-y-1 transition-all duration-300 flex flex-col h-full"
     >
+      <CornerBrackets />
+
       <Link
         to={`/${lang}/rooms/${room.slug}`}
         className="block relative aspect-[4/3] overflow-hidden bg-[#1D1B18]"
       >
-        <HotelImage
-          image={cover}
-          alt={name}
-          defaultWidth={800}
-          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-          fallbackLabel={name}
-          className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-        />
+        {renderMedia('(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw', 800)}
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-[#0B0B0B]/50 via-transparent to-transparent opacity-60 group-hover:opacity-35 transition-opacity duration-500"
+          className="absolute inset-0 bg-gradient-to-t from-[#0B0B0B]/55 via-transparent to-transparent opacity-65 group-hover:opacity-35 transition-opacity duration-500"
         />
       </Link>
 

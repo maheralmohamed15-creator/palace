@@ -26,6 +26,33 @@ describe('WhatsApp URL builder', () => {
     const enUrl = buildWhatsAppUrl({ number: '963930123456', lang: 'en', roomName: 'Royal Suite' });
     expect(decodeURIComponent(enUrl!)).toContain('Royal Suite');
   });
+
+  it('includes check-in, check-out, and guests details when provided', () => {
+    const arUrl = buildWhatsAppUrl({
+      number: '963930123456',
+      lang: 'ar',
+      roomName: 'الجناح الملكي',
+      checkIn: '2026-07-01',
+      checkOut: '2026-07-05',
+      guests: 3,
+    });
+    const decodedAr = decodeURIComponent(arUrl!);
+    expect(decodedAr).toContain('2026-07-01');
+    expect(decodedAr).toContain('2026-07-05');
+    expect(decodedAr).toContain('3');
+
+    const enUrl = buildWhatsAppUrl({
+      number: '963930123456',
+      lang: 'en',
+      checkIn: '2026-07-01',
+      checkOut: '2026-07-05',
+      guests: 2,
+    });
+    const decodedEn = decodeURIComponent(enUrl!);
+    expect(decodedEn).toContain('2026-07-01');
+    expect(decodedEn).toContain('2026-07-05');
+    expect(decodedEn).toContain('2');
+  });
 });
 
 describe('ImageKit URL & SrcSet builders', () => {
