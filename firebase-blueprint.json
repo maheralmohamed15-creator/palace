@@ -1,0 +1,270 @@
+{
+  "entities": {
+    "HotelSettings": {
+      "title": "HotelSettings",
+      "description": "Global hotel identity, contact details, coordinates, media, and optional section toggles.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "object", "description": "LocalizedText { ar, en } max 100 chars each" },
+        "stars": { "type": "integer", "description": "Star rating 1 to 5" },
+        "whatsapp": { "type": "string", "maxLength": 20, "pattern": "^[0-9]{0,20}$" },
+        "phone": { "type": "string", "maxLength": 30 },
+        "email": { "type": "string", "format": "email", "maxLength": 120 },
+        "address": { "type": "object", "description": "LocalizedText { ar, en } max 300 chars each" },
+        "mapsUrl": { "type": "string", "maxLength": 500 },
+        "plusCode": { "type": "string", "maxLength": 40 },
+        "lat": { "type": "number" },
+        "lng": { "type": "number" },
+        "checkIn": { "type": "string", "maxLength": 5, "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$" },
+        "checkOut": { "type": "string", "maxLength": 5, "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$" },
+        "social": { "type": "object", "description": "Optional https links: facebook, instagram, x, youtube, tiktok" },
+        "logo": { "type": "object", "description": "MediaImage or null" },
+        "heroImage": { "type": "object", "description": "MediaImage or null" },
+        "sections": { "type": "object", "description": "{ faq: boolean, nearby: boolean }" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "stars", "sections", "createdAt", "updatedAt"]
+    },
+    "HomePageContent": {
+      "title": "HomePageContent",
+      "description": "Localized editorial copy and media for the Home page.",
+      "type": "object",
+      "properties": {
+        "heroTitle": { "type": "object" },
+        "heroSubtitle": { "type": "object" },
+        "aboutTitle": { "type": "object" },
+        "aboutText": { "type": "object" },
+        "aboutImage": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["heroTitle", "heroSubtitle", "aboutTitle", "aboutText", "createdAt", "updatedAt"]
+    },
+    "AboutPageContent": {
+      "title": "AboutPageContent",
+      "description": "Localized story and images for the About page.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "object" },
+        "body": { "type": "object" },
+        "images": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "body", "images", "createdAt", "updatedAt"]
+    },
+    "Room": {
+      "title": "Room",
+      "description": "Hotel room or suite listing with immutable slug, bilingual fields, USD price, and gallery.",
+      "type": "object",
+      "properties": {
+        "slug": { "type": "string", "minLength": 3, "maxLength": 60, "pattern": "^[a-z0-9-]{3,60}$" },
+        "name": { "type": "object" },
+        "description": { "type": "object" },
+        "priceUsd": { "type": "number" },
+        "hidePrice": { "type": "boolean" },
+        "adults": { "type": "integer" },
+        "children": { "type": "integer" },
+        "areaM2": { "type": "number" },
+        "beds": { "type": "object" },
+        "amenities": { "type": "array" },
+        "images": { "type": "array" },
+        "cover": { "type": "string", "maxLength": 300 },
+        "featured": { "type": "boolean" },
+        "visible": { "type": "boolean" },
+        "order": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["slug", "name", "description", "priceUsd", "hidePrice", "adults", "children", "areaM2", "beds", "amenities", "images", "cover", "featured", "visible", "order", "createdAt", "updatedAt"]
+    },
+    "Service": {
+      "title": "Service",
+      "description": "Hotel facility or service item with allowlisted icon key.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "object" },
+        "description": { "type": "object" },
+        "icon": { "type": "string", "maxLength": 40 },
+        "visible": { "type": "boolean" },
+        "order": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "description", "icon", "visible", "order", "createdAt", "updatedAt"]
+    },
+    "GalleryItem": {
+      "title": "GalleryItem",
+      "description": "Hotel photo gallery item with optional bilingual caption and category.",
+      "type": "object",
+      "properties": {
+        "image": { "type": "object" },
+        "caption": { "type": "object" },
+        "category": { "type": "object" },
+        "visible": { "type": "boolean" },
+        "order": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["image", "visible", "order", "createdAt", "updatedAt"]
+    },
+    "FaqItem": {
+      "title": "FaqItem",
+      "description": "Bilingual FAQ entry gated by settings.sections.faq.",
+      "type": "object",
+      "properties": {
+        "q": { "type": "object" },
+        "a": { "type": "object" },
+        "visible": { "type": "boolean" },
+        "order": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["q", "a", "visible", "order", "createdAt", "updatedAt"]
+    },
+    "NearbyPlace": {
+      "title": "NearbyPlace",
+      "description": "Nearby landmark gated by settings.sections.nearby.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "object" },
+        "description": { "type": "object" },
+        "distance": { "type": "object" },
+        "mapUrl": { "type": "string", "maxLength": 500 },
+        "visible": { "type": "boolean" },
+        "order": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "description", "distance", "visible", "order", "createdAt", "updatedAt"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Guest or staff-entered hotel review with moderation status.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "rating": { "type": "integer" },
+        "text": { "type": "string", "minLength": 5, "maxLength": 1000 },
+        "lang": { "type": "string", "enum": ["ar", "en"] },
+        "source": { "type": "string", "enum": ["admin", "guest"] },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "rating", "text", "lang", "source", "status", "createdAt", "updatedAt"]
+    },
+    "Message": {
+      "title": "Message",
+      "description": "Guest contact inquiry containing PII restricted to admin and reception.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "phone": { "type": "string", "minLength": 5, "maxLength": 30 },
+        "email": { "type": "string", "maxLength": 120 },
+        "message": { "type": "string", "minLength": 5, "maxLength": 2000 },
+        "lang": { "type": "string", "enum": ["ar", "en"] },
+        "status": { "type": "string", "enum": ["new", "read", "replied"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "phone", "message", "lang", "status", "createdAt", "updatedAt"]
+    },
+    "BookingClick": {
+      "title": "BookingClick",
+      "description": "Immutable WhatsApp booking click event.",
+      "type": "object",
+      "properties": {
+        "roomId": { "type": "string", "maxLength": 128 },
+        "roomName": { "type": "string", "maxLength": 120 },
+        "lang": { "type": "string", "enum": ["ar", "en"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["lang", "createdAt"]
+    },
+    "StaffUser": {
+      "title": "StaffUser",
+      "description": "Staff role and active status profile keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "format": "email", "maxLength": 120 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "role": { "type": "string", "enum": ["admin", "editor", "reception"] },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "name", "role", "active", "createdAt", "updatedAt"]
+    },
+    "ActivityLogEntry": {
+      "title": "ActivityLogEntry",
+      "description": "Immutable audit log entry written atomically alongside admin mutations.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "userName": { "type": "string", "maxLength": 100 },
+        "action": { "type": "string", "enum": ["create", "update", "delete"] },
+        "entity": { "type": "string", "enum": ["settings", "pages", "rooms", "services", "gallery", "faq", "nearby", "reviews", "messages", "users"] },
+        "entityId": { "type": "string", "maxLength": 128 },
+        "summary": { "type": "string", "maxLength": 200 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "userName", "action", "entity", "entityId", "summary", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/settings/hotel": {
+      "schema": { "$ref": "#/entities/HotelSettings" },
+      "description": "Single hotel settings document."
+    },
+    "/pages/home": {
+      "schema": { "$ref": "#/entities/HomePageContent" },
+      "description": "Home page bilingual copy and image."
+    },
+    "/pages/about": {
+      "schema": { "$ref": "#/entities/AboutPageContent" },
+      "description": "About page bilingual story and gallery."
+    },
+    "/rooms/{roomId}": {
+      "schema": { "$ref": "#/entities/Room" },
+      "description": "Hotel rooms and suites collection."
+    },
+    "/services/{serviceId}": {
+      "schema": { "$ref": "#/entities/Service" },
+      "description": "Hotel services collection."
+    },
+    "/gallery/{galleryId}": {
+      "schema": { "$ref": "#/entities/GalleryItem" },
+      "description": "Hotel gallery photos collection."
+    },
+    "/faq/{faqId}": {
+      "schema": { "$ref": "#/entities/FaqItem" },
+      "description": "Optional FAQ items collection."
+    },
+    "/nearby/{nearbyId}": {
+      "schema": { "$ref": "#/entities/NearbyPlace" },
+      "description": "Optional nearby landmarks collection."
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/Review" },
+      "description": "Guest and admin reviews collection."
+    },
+    "/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/Message" },
+      "description": "Guest contact messages collection (PII restricted)."
+    },
+    "/bookingClicks/{clickId}": {
+      "schema": { "$ref": "#/entities/BookingClick" },
+      "description": "WhatsApp booking click analytics events."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/StaffUser" },
+      "description": "Staff RBAC profiles keyed by Auth UID."
+    },
+    "/activityLog/{logId}": {
+      "schema": { "$ref": "#/entities/ActivityLogEntry" },
+      "description": "Immutable admin activity audit log."
+    }
+  }
+}

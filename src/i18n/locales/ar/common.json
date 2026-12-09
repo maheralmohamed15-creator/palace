@@ -1,0 +1,71 @@
+{
+  "appNameFallback": "فندق القصر",
+  "loading": "جاري التحميل...",
+  "retry": "إعادة المحاولة",
+  "save": "حفظ",
+  "saving": "جاري الحفظ...",
+  "cancel": "إلغاء",
+  "delete": "حذف",
+  "deleting": "جاري الحذف...",
+  "edit": "تعديل",
+  "add": "إضافة",
+  "create": "إنشاء",
+  "close": "إغلاق",
+  "confirm": "تأكيد",
+  "back": "رجوع",
+  "search": "بحث",
+  "all": "الكل",
+  "yes": "نعم",
+  "no": "لا",
+  "visible": "ظاهر",
+  "hidden": "مخفي",
+  "featured": "مميز",
+  "arabic": "العربية",
+  "english": "English",
+  "switchLanguage": "English",
+  "offlineBanner": "لا يوجد اتصال بالإنترنت حالياً. قد لا تتحدث بعض البيانات.",
+  "actions": "الإجراءات",
+  "moveUp": "نقل للأعلى",
+  "moveDown": "نقل للأسفل",
+  "dragToReorder": "اسحب لإعادة الترتيب",
+  "loadMore": "تحميل المزيد",
+  "noData": "لا توجد بيانات حالياً",
+  "perNight": "ليلة",
+  "priceOnInquiry": "السعر عند الاستفسار",
+  "adults": "بالغون",
+  "children": "أطفال",
+  "sqm": "م²",
+  "starsLabel": "{{count}} نجوم",
+  "roles": {
+    "admin": "مدير",
+    "editor": "محرر",
+    "reception": "استقبال"
+  },
+  "reviewStatus": {
+    "pending": "بانتظار الموافقة",
+    "approved": "معتمد",
+    "rejected": "مرفوض"
+  },
+  "messageStatus": {
+    "new": "جديدة",
+    "read": "مقروءة",
+    "replied": "تم الرد"
+  },
+  "activityAction": {
+    "create": "إنشاء",
+    "update": "تعديل",
+    "delete": "حذف"
+  },
+  "entityType": {
+    "settings": "الإعدادات",
+    "pages": "نصوص الصفحات",
+    "rooms": "الغرف",
+    "services": "الخدمات",
+    "gallery": "المعرض",
+    "faq": "الأسئلة الشائعة",
+    "nearby": "أماكن قريبة",
+    "reviews": "الآراء",
+    "messages": "الرسائل",
+    "users": "المستخدمون"
+  }
+}

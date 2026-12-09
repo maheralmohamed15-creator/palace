@@ -1,0 +1,25 @@
+{
+  "permissionDenied": "You do not have permission to perform this action.",
+  "quotaExceeded": "The service is temporarily unavailable due to daily usage limits. Please try again later.",
+  "networkUnavailable": "Could not reach the server. Please check your internet connection and try again.",
+  "notFound": "The requested item was not found.",
+  "invalidCredentials": "Invalid sign-in credentials. Please double-check and try again.",
+  "tooManyRequests": "Too many attempts. Please wait a moment and try again.",
+  "emailAlreadyInUse": "This email address is already registered.",
+  "weakPassword": "Password is too weak. Use at least 8 characters.",
+  "authProviderDisabled": "Email/Password sign-in is not enabled in Firebase Console yet. Use Google Sign-In or enable Email/Password in Firebase Authentication.",
+  "popupClosed": "Sign-in window was closed before completing.",
+  "internalError": "An internal database configuration error occurred. Please try again later.",
+  "unexpected": "An unexpected error occurred. Please try again.",
+  "uploadInvalidType": "Unsupported file format. Allowed formats: JPG, PNG, WebP.",
+  "uploadTooLarge": "Image file exceeds the 10MB limit.",
+  "uploadFailed": "Failed to upload image. Please retry.",
+  "validation": {
+    "required": "This field is required",
+    "invalidUrl": "Please enter a valid https URL",
+    "invalidEmail": "Please enter a valid email address",
+    "invalidSlug": "Slug must be 3–60 lowercase letters, numbers, or hyphens",
+    "invalidTime": "Please enter time in HH:mm format (e.g. 14:00)",
+    "invalidWhatsapp": "Enter international digits only without +"
+  }
+}

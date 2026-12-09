@@ -1,0 +1,71 @@
+{
+  "appNameFallback": "Hotel Palace",
+  "loading": "Loading...",
+  "retry": "Try Again",
+  "save": "Save",
+  "saving": "Saving...",
+  "cancel": "Cancel",
+  "delete": "Delete",
+  "deleting": "Deleting...",
+  "edit": "Edit",
+  "add": "Add",
+  "create": "Create",
+  "close": "Close",
+  "confirm": "Confirm",
+  "back": "Back",
+  "search": "Search",
+  "all": "All",
+  "yes": "Yes",
+  "no": "No",
+  "visible": "Visible",
+  "hidden": "Hidden",
+  "featured": "Featured",
+  "arabic": "العربية",
+  "english": "English",
+  "switchLanguage": "العربية",
+  "offlineBanner": "You are currently offline. Some content may not refresh.",
+  "actions": "Actions",
+  "moveUp": "Move up",
+  "moveDown": "Move down",
+  "dragToReorder": "Drag to reorder",
+  "loadMore": "Load More",
+  "noData": "No data available yet",
+  "perNight": "night",
+  "priceOnInquiry": "Price on inquiry",
+  "adults": "Adults",
+  "children": "Children",
+  "sqm": "m²",
+  "starsLabel": "{{count}}-Star Hotel",
+  "roles": {
+    "admin": "Admin",
+    "editor": "Editor",
+    "reception": "Reception"
+  },
+  "reviewStatus": {
+    "pending": "Pending",
+    "approved": "Approved",
+    "rejected": "Rejected"
+  },
+  "messageStatus": {
+    "new": "New",
+    "read": "Read",
+    "replied": "Replied"
+  },
+  "activityAction": {
+    "create": "Created",
+    "update": "Updated",
+    "delete": "Deleted"
+  },
+  "entityType": {
+    "settings": "Settings",
+    "pages": "Page Content",
+    "rooms": "Rooms",
+    "services": "Services",
+    "gallery": "Gallery",
+    "faq": "FAQ",
+    "nearby": "Nearby Places",
+    "reviews": "Reviews",
+    "messages": "Messages",
+    "users": "Users"
+  }
+}

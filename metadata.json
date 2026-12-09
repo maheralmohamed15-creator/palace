@@ -1,0 +1,6 @@
+{
+  "name": "Hotel Palace — فندق القصر",
+  "description": "موقع تعريفي ولوحة تحكم متعددة الصلاحيات لفندق القصر (5 نجوم) في القامشلي — ثنائي اللغة عربي/إنجليزي مع الحجز عبر واتساب وإدارة كاملة للمحتوى.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

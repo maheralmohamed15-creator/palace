@@ -1,0 +1,149 @@
+{
+  "nav": {
+    "home": "Home",
+    "rooms": "Rooms",
+    "services": "Services",
+    "gallery": "Gallery",
+    "reviews": "Reviews",
+    "about": "About",
+    "contact": "Contact",
+    "faq": "FAQ",
+    "nearby": "Nearby",
+    "bookNow": "Book Now",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu"
+  },
+  "hero": {
+    "exploreRooms": "Explore Rooms",
+    "bookViaWhatsApp": "Book via WhatsApp",
+    "emptyTitle": "Welcome",
+    "emptySubtitle": "Hotel details and photography will be published shortly by hotel management."
+  },
+  "home": {
+    "featuredRoomsTitle": "Featured Rooms & Suites",
+    "featuredRoomsSubtitle": "Thoughtfully designed spaces for a calm, refined stay",
+    "viewAllRooms": "View All Rooms",
+    "servicesTitle": "Signature Services",
+    "servicesSubtitle": "Attentive hospitality crafted around every detail of your stay",
+    "viewAllServices": "All Services",
+    "aboutTitle": "About the Hotel",
+    "readMoreAbout": "Discover Our Story",
+    "reviewsTitle": "Guest Reviews",
+    "reviewsSubtitle": "Authentic impressions shared by our guests",
+    "viewAllReviews": "All Reviews & Write Yours",
+    "locationTitle": "Location & Contact",
+    "locationSubtitle": "Our reception team is here to assist you around the clock",
+    "openInMaps": "Open in Google Maps",
+    "contactUs": "Contact Us"
+  },
+  "rooms": {
+    "title": "Rooms & Suites",
+    "subtitle": "Select the accommodation that suits your stay and inquire directly on WhatsApp",
+    "emptyTitle": "No Rooms Published Yet",
+    "emptyDescription": "Please check back soon or contact reception directly.",
+    "viewDetails": "View Details",
+    "bookThisRoom": "Book This Room via WhatsApp",
+    "capacity": "Capacity",
+    "area": "Area",
+    "beds": "Beds",
+    "amenities": "Amenities & Features",
+    "description": "Room Overview",
+    "backToRooms": "Back to Rooms",
+    "notFoundTitle": "Room Not Available",
+    "notFoundDescription": "This room may currently be unlisted or its address has changed."
+  },
+  "services": {
+    "title": "Services & Facilities",
+    "subtitle": "Comprehensive hospitality services designed for your comfort",
+    "emptyTitle": "No Services Listed Yet",
+    "emptyDescription": "Hotel service details will be published soon."
+  },
+  "gallery": {
+    "title": "Photo Gallery",
+    "subtitle": "A visual look through our rooms and spaces",
+    "allCategories": "All",
+    "emptyTitle": "Gallery Updating",
+    "emptyDescription": "No gallery photographs have been published yet.",
+    "imageCounter": "{{current}} of {{total}}"
+  },
+  "reviews": {
+    "title": "Guest Reviews",
+    "subtitle": "We value our guests' trust and welcome your feedback",
+    "emptyTitle": "No Approved Reviews Yet",
+    "emptyDescription": "Be the first guest to share your stay experience.",
+    "writeReviewTitle": "Write a Review",
+    "writeReviewSubtitle": "Share your stay experience. Reviews appear publicly once approved by management.",
+    "nameLabel": "Your Name",
+    "namePlaceholder": "Enter your full name",
+    "ratingLabel": "Rating",
+    "textLabel": "Your Review",
+    "textPlaceholder": "Tell us about your room, service, and stay...",
+    "submitButton": "Submit Review",
+    "submitting": "Submitting...",
+    "successTitle": "Thank You for Your Review",
+    "successMessage": "Your review has been received and will appear once approved by management.",
+    "rateLimitError": "Please wait {{minutes}} minute(s) before submitting another review.",
+    "langBadgeAr": "Arabic",
+    "langBadgeEn": "English"
+  },
+  "about": {
+    "title": "About the Hotel",
+    "emptyTitle": "Our Story Coming Soon",
+    "emptyDescription": "Hotel management will publish the full story and gallery soon."
+  },
+  "contact": {
+    "title": "Contact & Location",
+    "subtitle": "Our front desk team is ready to answer all inquiries",
+    "formTitle": "Send Us a Message",
+    "nameLabel": "Full Name",
+    "namePlaceholder": "Your full name",
+    "phoneLabel": "Phone Number",
+    "phonePlaceholder": "e.g. +963...",
+    "emailLabel": "Email Address (Optional)",
+    "emailPlaceholder": "name@example.com",
+    "messageLabel": "Message",
+    "messagePlaceholder": "Write your inquiry or request here...",
+    "sendButton": "Send Message",
+    "sending": "Sending...",
+    "successTitle": "Message Sent Successfully",
+    "successMessage": "Thank you for reaching out. Our reception team will reply shortly.",
+    "rateLimitError": "Please wait {{minutes}} minute(s) before sending another message.",
+    "infoTitle": "Contact Information",
+    "phone": "Phone",
+    "whatsapp": "WhatsApp",
+    "email": "Email",
+    "address": "Address",
+    "checkInOut": "Check-in & Check-out",
+    "checkIn": "Check-in",
+    "checkOut": "Check-out",
+    "social": "Follow Us",
+    "mapTitle": "Hotel Location Map",
+    "noContactConfigured": "Contact details will be updated soon."
+  },
+  "faq": {
+    "title": "Frequently Asked Questions",
+    "subtitle": "Quick answers to common guest inquiries",
+    "emptyTitle": "No FAQs Published Yet",
+    "emptyDescription": "Please contact us directly for any questions."
+  },
+  "nearby": {
+    "title": "Nearby Places",
+    "subtitle": "Notable landmarks and destinations around the hotel",
+    "emptyTitle": "No Nearby Places Listed Yet",
+    "emptyDescription": "Our neighborhood guide will be updated soon.",
+    "viewOnMap": "View on Map"
+  },
+  "footer": {
+    "quickLinks": "Quick Links",
+    "contactInfo": "Contact",
+    "rights": "All rights reserved.",
+    "adminLink": "Hotel Admin"
+  },
+  "notFound": {
+    "code": "404",
+    "title": "Page Not Found",
+    "description": "The page you are looking for is unavailable or has been moved.",
+    "goHome": "Return Home"
+  },
+  "floatingWhatsApp": "Chat on WhatsApp"
+}

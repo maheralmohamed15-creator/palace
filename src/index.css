@@ -1,0 +1,104 @@
+@import "tailwindcss";
+@import "./styles/fonts.css";
+
+@layer base {
+  :root {
+    --site-bg: #0B0B0B;
+    --site-surface: #151515;
+    --site-surface-elevated: #1D1B18;
+    --site-border: rgba(245, 241, 230, 0.1);
+    --site-gold: #C9A24B;
+    --site-gold-hover: #DDB864;
+    --site-text: #F5F1E6;
+    --site-muted: #A8A39A;
+
+    --admin-bg: #F7F6F3;
+    --admin-surface: #FFFFFF;
+    --admin-border: #E5E1D8;
+    --admin-text: #1A1A1A;
+    --admin-muted: #656058;
+    --admin-gold: #C9A24B;
+    --admin-gold-strong: #9B7727;
+
+    --font-display-ar: 'Amiri', Georgia, serif;
+    --font-body-ar: 'Cairo', system-ui, sans-serif;
+    --font-display-en: 'Playfair Display', Georgia, serif;
+    --font-body-en: 'Inter', system-ui, sans-serif;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  html[lang="ar"] {
+    font-family: var(--font-body-ar);
+  }
+
+  html[lang="en"] {
+    font-family: var(--font-body-en);
+  }
+
+  html[lang="ar"] .font-display {
+    font-family: var(--font-display-ar);
+  }
+
+  html[lang="en"] .font-display {
+    font-family: var(--font-display-en);
+  }
+
+  .theme-site {
+    background-color: var(--site-bg);
+    color: var(--site-text);
+  }
+
+  .theme-admin {
+    background-color: var(--admin-bg);
+    color: var(--admin-text);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+@keyframes hero-ken-burns {
+  0% {
+    transform: scale(1.02);
+  }
+  50% {
+    transform: scale(1.08);
+  }
+  100% {
+    transform: scale(1.02);
+  }
+}
+
+.animate-hero-ken-burns {
+  animation: hero-ken-burns 26s ease-in-out infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-hero-ken-burns {
+    animation: none;
+    transform: none;
+  }
+}
+

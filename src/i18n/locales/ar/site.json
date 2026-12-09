@@ -1,0 +1,149 @@
+{
+  "nav": {
+    "home": "الرئيسية",
+    "rooms": "الغرف",
+    "services": "الخدمات",
+    "gallery": "المعرض",
+    "reviews": "آراء النزلاء",
+    "about": "عن الفندق",
+    "contact": "التواصل",
+    "faq": "الأسئلة الشائعة",
+    "nearby": "أماكن قريبة",
+    "bookNow": "احجز الآن",
+    "openMenu": "فتح القائمة",
+    "closeMenu": "إغلاق القائمة"
+  },
+  "hero": {
+    "exploreRooms": "استكشف الغرف",
+    "bookViaWhatsApp": "احجز عبر واتساب",
+    "emptyTitle": "أهلاً بكم",
+    "emptySubtitle": "سيتم نشر تفاصيل الفندق وصوره قريباً عبر إدارة الفندق."
+  },
+  "home": {
+    "featuredRoomsTitle": "الغرف والأجنحة المميزة",
+    "featuredRoomsSubtitle": "مساحات مصممة بعناية لتمنحك إقامة هادئة ومريحة",
+    "viewAllRooms": "عرض جميع الغرف",
+    "servicesTitle": "أبرز الخدمات",
+    "servicesSubtitle": "ضيافة متكاملة تهتم بأدق تفاصيل إقامتك",
+    "viewAllServices": "جميع الخدمات",
+    "aboutTitle": "عن الفندق",
+    "readMoreAbout": "اقرأ المزيد عن الفندق",
+    "reviewsTitle": "آراء النزلاء",
+    "reviewsSubtitle": "تجارب حقيقية لضيوفنا الكرام",
+    "viewAllReviews": "جميع الآراء وكتابة تقييم",
+    "locationTitle": "الموقع والتواصل",
+    "locationSubtitle": "نسعد باستقبالكم والرد على استفساراتكم على مدار الساعة",
+    "openInMaps": "فتح الموقع في خرائط جوجل",
+    "contactUs": "تواصل معنا"
+  },
+  "rooms": {
+    "title": "الغرف والأجنحة",
+    "subtitle": "اختر الإقامة الأنسب لرحلتك وتواصل معنا مباشرة للحجز",
+    "emptyTitle": "لا توجد غرف منشورة حالياً",
+    "emptyDescription": "يرجى العودة قريباً أو التواصل مع الاستقبال مباشرة.",
+    "viewDetails": "عرض التفاصيل",
+    "bookThisRoom": "احجز هذه الغرفة عبر واتساب",
+    "capacity": "السعة",
+    "area": "المساحة",
+    "beds": "الأسرّة",
+    "amenities": "التجهيزات والمرافق",
+    "description": "وصف الغرفة",
+    "backToRooms": "العودة إلى الغرف",
+    "notFoundTitle": "الغرفة غير متوفرة",
+    "notFoundDescription": "قد تكون هذه الغرفة غير منشورة حالياً أو تم تغيير رابطها."
+  },
+  "services": {
+    "title": "الخدمات والمرافق",
+    "subtitle": "مجموعة متكاملة من خدمات الضيافة المصممة لراحتك",
+    "emptyTitle": "لا توجد خدمات مضافة حالياً",
+    "emptyDescription": "سيتم إضافة تفاصيل خدمات الفندق قريباً."
+  },
+  "gallery": {
+    "title": "معرض الصور",
+    "subtitle": "جولة بصرية في مرافق الفندق وغرفه",
+    "allCategories": "الكل",
+    "emptyTitle": "المعرض قيد التحديث",
+    "emptyDescription": "لم يتم نشر صور في المعرض حتى الآن.",
+    "imageCounter": "{{current}} من {{total}}"
+  },
+  "reviews": {
+    "title": "آراء النزلاء",
+    "subtitle": "نعتز بثقة ضيوفنا ونسعد دائماً بمشاركة تجربتك معنا",
+    "emptyTitle": "لا توجد تقييمات معتمدة بعد",
+    "emptyDescription": "كن أول من يشارك تجربته في الفندق.",
+    "writeReviewTitle": "اكتب رأيك",
+    "writeReviewSubtitle": "شاركنا انطباعك عن إقامتك. يتم نشر الآراء بعد مراجعتها من الإدارة.",
+    "nameLabel": "الاسم",
+    "namePlaceholder": "أدخل اسمك الكامل",
+    "ratingLabel": "التقييم",
+    "textLabel": "رأيك في الإقامة",
+    "textPlaceholder": "حدثنا عن تجربتك في الغرف والخدمة...",
+    "submitButton": "إرسال الرأي",
+    "submitting": "جاري الإرسال...",
+    "successTitle": "شكراً لمشاركتك رأيك",
+    "successMessage": "تم استلام تقييمك بنجاح وسيظهر في الموقع فور اعتماده من الإدارة.",
+    "rateLimitError": "يرجى الانتظار {{minutes}} دقيقة قبل إرسال تقييم آخر.",
+    "langBadgeAr": "عربي",
+    "langBadgeEn": "English"
+  },
+  "about": {
+    "title": "عن الفندق",
+    "emptyTitle": "قصة الفندق قريباً",
+    "emptyDescription": "سيتم إضافة نبذة الفندق وصوره من قبل الإدارة قريباً."
+  },
+  "contact": {
+    "title": "التواصل والموقع",
+    "subtitle": "فريق الاستقبال جاهز للإجابة عن جميع استفساراتك",
+    "formTitle": "أرسل لنا رسالة",
+    "nameLabel": "الاسم",
+    "namePlaceholder": "اسمك الكامل",
+    "phoneLabel": "رقم الهاتف",
+    "phonePlaceholder": "مثال: +963...",
+    "emailLabel": "البريد الإلكتروني (اختياري)",
+    "emailPlaceholder": "name@example.com",
+    "messageLabel": "الرسالة",
+    "messagePlaceholder": "اكتب استفسارك أو طلبك هنا...",
+    "sendButton": "إرسال الرسالة",
+    "sending": "جاري الإرسال...",
+    "successTitle": "تم إرسال رسالتك بنجاح",
+    "successMessage": "شكراً لتواصلك معنا. سيقوم فريق الاستقبال بالرد عليك في أقرب وقت.",
+    "rateLimitError": "يرجى الانتظار {{minutes}} دقيقة قبل إرسال رسالة أخرى.",
+    "infoTitle": "معلومات التواصل",
+    "phone": "الهاتف",
+    "whatsapp": "واتساب",
+    "email": "البريد الإلكتروني",
+    "address": "العنوان",
+    "checkInOut": "مواعيد الدخول والخروج",
+    "checkIn": "الدخول",
+    "checkOut": "الخروج",
+    "social": "تابعنا",
+    "mapTitle": "موقع الفندق على الخريطة",
+    "noContactConfigured": "سيتم تحديث بيانات التواصل قريباً."
+  },
+  "faq": {
+    "title": "الأسئلة الشائعة",
+    "subtitle": "إجابات سريعة على أكثر الاستفسارات شيوعاً",
+    "emptyTitle": "لا توجد أسئلة مضافة حالياً",
+    "emptyDescription": "يمكنك التواصل معنا مباشرة لأي استفسار."
+  },
+  "nearby": {
+    "title": "أماكن قريبة",
+    "subtitle": "أبرز المعالم والوجهات المحيطة بالفندق",
+    "emptyTitle": "لا توجد أماكن مضافة حالياً",
+    "emptyDescription": "سيتم تحديث دليل الأماكن القريبة قريباً.",
+    "viewOnMap": "عرض على الخريطة"
+  },
+  "footer": {
+    "quickLinks": "روابط سريعة",
+    "contactInfo": "التواصل",
+    "rights": "جميع الحقوق محفوظة.",
+    "adminLink": "إدارة الفندق"
+  },
+  "notFound": {
+    "code": "404",
+    "title": "الصفحة غير موجودة",
+    "description": "الصفحة التي تبحث عنها غير متوفرة أو تم نقلها.",
+    "goHome": "العودة للرئيسية"
+  },
+  "floatingWhatsApp": "تواصل عبر واتساب"
+}
